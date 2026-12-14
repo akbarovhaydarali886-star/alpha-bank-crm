@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: alpha-bank-crm
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      # Demo sign-in buttons (director / HR / manager / client). Set to "false" before real customers use it.
+      - key: ALLOW_DEMO_LOGIN
+        value: "true"
+    # NOTE: the free plan has an ephemeral disk, so the SQLite file in backend/data resets on each deploy.
+    # Attach a persistent disk mounted at /opt/render/project/src/backend/data to keep data.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false

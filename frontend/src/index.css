@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Alpha Bank palette — taken from Samarkand majolica:
+  lapis (cobalt tile ground), firuza (turquoise glaze, money in),
+  gold leaf (illumination, primary accent), anor (pomegranate, money out).
+  The amber scale is remapped to gold leaf so every existing amber-* class follows the brand.
+*/
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Manrope', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-amber-50: #fbf6ea;
+  --color-amber-100: #f5e9cb;
+  --color-amber-200: #ebd397;
+  --color-amber-300: #dfba62;
+  --color-amber-400: #d4a63f;
+  --color-amber-500: #c9962b;
+  --color-amber-600: #a97a1f;
+  --color-amber-700: #865f1a;
+  --color-amber-800: #634717;
+  --color-amber-900: #453212;
+  --color-amber-950: #271c09;
+
+  --color-lapis-50: #eef3f9;
+  --color-lapis-100: #d6e2f0;
+  --color-lapis-200: #afc5e0;
+  --color-lapis-300: #7fa0c8;
+  --color-lapis-400: #4f7aae;
+  --color-lapis-500: #2f5d93;
+  --color-lapis-600: #1f4877;
+  --color-lapis-700: #163a62;
+  --color-lapis-800: #0e2a47;
+  --color-lapis-900: #0a1f36;
+  --color-lapis-950: #061426;
+
+  --color-firuza-50: #e9f7f6;
+  --color-firuza-100: #c8ecea;
+  --color-firuza-300: #6ccbc6;
+  --color-firuza-400: #3fb6b1;
+  --color-firuza-500: #1f9e9a;
+  --color-firuza-600: #17807d;
+  --color-firuza-700: #12625f;
+  --color-firuza-900: #0a3533;
+
+  --color-anor-50: #fbedee;
+  --color-anor-100: #f4d0d3;
+  --color-anor-300: #e08891;
+  --color-anor-400: #cf5866;
+  --color-anor-500: #b8323f;
+  --color-anor-600: #9a2733;
+  --color-anor-700: #7a1f29;
+
+  --color-chinni: #eef2f6;
+
+  /* Deep slate steps lean towards lapis so dark surfaces and ink share the brand hue. */
+  --color-slate-800: #1b2b41;
+  --color-slate-900: #0f1d30;
+  --color-slate-950: #08131f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 0;
+  }
+
+  body {
+    background-color: var(--color-chinni);
+  }
+
+  .dark body {
+    background-color: #06101d;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+.tabular-nums,
+.money {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One orchestrated moment: the hero balance and auth panel draw in once. */
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ink-in {
+  animation: ink-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes tile-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 96px 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

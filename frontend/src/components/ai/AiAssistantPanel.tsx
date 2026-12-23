@@ -60,7 +60,7 @@ export const AiAssistantPanel: React.FC = () => {
     setSending(true);
 
     try {
-      const res = await api.askAi(q, lang, nextHistory);
+      const res = await api.askAi(q, lang, messages);
       setMessages((prev) => [...prev, { role: 'assistant', text: res.reply, model: res.model }]);
     } catch (err) {
       notify(bi('AI xatosi', 'AI Error'), (err as Error).message, 'error');
